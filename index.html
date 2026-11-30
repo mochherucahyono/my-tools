@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MyTools — Alat Digital Praktis & Gratis</title>
+    <title>MyTools — Alat digital praktis &amp; gratis</title>
     <link rel="icon" type="image/png" href="public/my-tools.png" />
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,9 +17,67 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/styles.css" />
+    <style>
+        /* Ukuran kartu lebih ringkas dan rapat untuk beranda */
+        
+        .tool-card-compact {
+            padding: 1.15rem !important;
+            border-radius: 14px !important;
+        }
+        
+        .tool-card-compact .tool-icon {
+            width: 38px;
+            height: 38px;
+            font-size: 0.95rem;
+            border-radius: 10px;
+            margin-bottom: 0.65rem;
+        }
+        
+        .tool-card-compact .card-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+            line-height: 1.35;
+        }
+        
+        .tool-card-compact .card-text {
+            font-size: 0.82rem;
+            line-height: 1.48;
+            margin-bottom: 0.85rem;
+        }
+        
+        .tool-card-compact .btn-modern {
+            padding: 0.42rem 0.78rem;
+            font-size: 0.78rem;
+        }
+        
+        @media (max-width: 575.98px) {
+            .tool-card-compact {
+                padding: 0.95rem !important;
+            }
+            .tool-card-compact .tool-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 0.88rem;
+                margin-bottom: 0.55rem;
+            }
+            .tool-card-compact .card-title {
+                font-size: 0.9rem;
+            }
+            .tool-card-compact .card-text {
+                font-size: 0.76rem;
+                line-height: 1.42;
+                margin-bottom: 0.7rem;
+            }
+            .tool-card-compact .btn-modern {
+                padding: 0.36rem 0.65rem;
+                font-size: 0.74rem;
+            }
+        }
+    </style>
 </head>
 
-<body>
+<body class="d-flex flex-column min-vh-100">
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
@@ -34,222 +92,247 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto gap-1">
                     <li class="nav-item">
-                        <a class="nav-link active" href="index.html">
-                            Beranda
-                        </a>
+                        <a class="nav-link active" href="index.html">Beranda</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="pages/tools.html">
-                            Alat
-                        </a>
+                        <a class="nav-link" href="pages/tools.html">Alat</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="pages/about.html">
-                            Tentang
-                        </a>
+                        <a class="nav-link" href="pages/about.html">Tentang</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="pages/service.html">
-                            Layanan
-                        </a>
+                        <a class="nav-link" href="pages/service.html">Layanan</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="pages/contact.html">
-                            Kontak
-                        </a>
+                        <a class="nav-link" href="pages/contact.html">Kontak</a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Header Section -->
-    <header class="hero-section text-center">
-        <div class="container">
-            <div class="badge-pill-soft">
-                <i class="fas fa-bolt"></i> 100% Gratis & Tanpa Instalasi
-            </div>
-            <h1 class="display-5 hero-title">Selamat Datang di MyTools</h1>
-            <p class="hero-subtitle">
-                Platform web yang menyediakan berbagai alat fungsional seperti kalkulator matematis, konversi mata uang, dan alat bantu produktivitas harian dengan cepat dan praktis.
-            </p>
-        </div>
-    </header>
-
-    <!-- Tools Section -->
-    <section class="py-5">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 id="tools" class="fw-bold h3 mb-2">Alat yang Tersedia</h2>
-                <p class="text-muted mb-0">Pilih alat yang Anda butuhkan untuk memulai</p>
-            </div>
-            <div class="row g-4 justify-content-center">
-                <!-- BMI Calculator Card -->
-                <div class="col-md-4">
-                    <div class="tool-card h-100 d-flex flex-column text-start">
-                        <div class="tool-icon">
-                            <i class="fas fa-weight-scale"></i>
-                        </div>
-                        <h3 class="card-title">Kalkulator BMI</h3>
-                        <p class="card-text flex-grow-1">Hitung indeks massa tubuh Anda secara akurat untuk memantau kesehatan ideal.</p>
-                        <div>
-                            <a href="pages/tools/weight.html" class="btn btn-modern">
-                                Buka Alat <i class="fas fa-arrow-right fa-xs"></i>
-                            </a>
-                        </div>
-                    </div>
+    <!-- Main Content -->
+    <main class="flex-grow-1">
+        <!-- Hero Section -->
+        <header class="hero-section text-center">
+            <div class="container">
+                <div class="badge-pill-soft">
+                    <i class="fas fa-bolt"></i> 100% gratis &amp; tanpa instalasi
                 </div>
-
-                <!-- Math Calculator Card -->
-                <div class="col-md-4">
-                    <div class="tool-card h-100 d-flex flex-column text-start">
-                        <div class="tool-icon">
-                            <i class="fas fa-calculator"></i>
-                        </div>
-                        <h3 class="card-title">Kalkulator Matematika</h3>
-                        <p class="card-text flex-grow-1">Lakukan berbagai perhitungan matematika dasar dengan cepat dan mudah.</p>
-                        <div>
-                            <a href="pages/tools/calculator.html" class="btn btn-modern">
-                                Buka Alat <i class="fas fa-arrow-right fa-xs"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Currency Converter Card -->
-                <div class="col-md-4">
-                    <div class="tool-card h-100 d-flex flex-column text-start">
-                        <div class="tool-icon">
-                            <i class="fas fa-coins"></i>
-                        </div>
-                        <h3 class="card-title">Konversi Mata Uang</h3>
-                        <p class="card-text flex-grow-1">Konversi nilai tukar Rupiah ke berbagai mata uang asing secara praktis.</p>
-                        <div>
-                            <a href="pages/tools/money-conversion.html" class="btn btn-modern">
-                                Buka Alat <i class="fas fa-arrow-right fa-xs"></i>
-                            </a>
-                        </div>
-                    </div>
+                <h1 class="display-5 hero-title">Selamat datang di MyTools</h1>
+                <p class="hero-subtitle">
+                    Platform web yang menyediakan berbagai alat fungsional seperti kalkulator matematis, konversi mata uang, dan alat bantu produktivitas harian dengan cepat dan praktis.
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+                    <a href="#tools" class="btn btn-accent">
+                        Mulai gunakan alat <i class="fas fa-arrow-down fa-xs ms-1"></i>
+                    </a>
+                    <a href="pages/tools.html" class="btn btn-outline-modern">
+                        Jelajahi semua alat
+                    </a>
                 </div>
             </div>
-            <div class="text-center mt-5">
-                <a href="pages/tools.html" class="btn btn-outline-modern">
-                    Lihat semua alat <i class="fas fa-arrow-right fa-xs"></i>
-                </a>
-            </div>
-        </div>
-    </section>
+        </header>
 
-    <!-- Mengapa Memilih MyTools Section -->
-    <section class="surface-section py-5">
-        <div class="container py-2">
-            <div class="row justify-content-center text-center mb-4">
-                <div class="col-lg-7">
-                    <h2 class="fw-bold h3 mb-3">Mengapa Memilih MyTools?</h2>
-                    <p class="text-muted">
-                        Dirancang untuk memudahkan aktivitas harian Anda dengan alat online yang ringan, aman, dan dapat diakses kapan saja.
-                    </p>
+        <!-- Tools Section -->
+        <section id="tools" class="py-5">
+            <div class="container py-2">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold h3 mb-2">Alat yang tersedia</h2>
+                    <p class="text-muted mb-0">Pilih alat yang Anda butuhkan untuk memulai</p>
                 </div>
-            </div>
-            <div class="row g-3 justify-content-center">
-                <div class="col-md-5">
-                    <div class="feature-item">
-                        <i class="fas fa-circle-check"></i>
-                        <span>Gratis & tanpa iklan mengganggu</span>
-                    </div>
-                </div>
-                <div class="col-md-5">
-                    <div class="feature-item">
-                        <i class="fas fa-circle-check"></i>
-                        <span>Desain responsif, nyaman di semua perangkat</span>
-                    </div>
-                </div>
-                <div class="col-md-5">
-                    <div class="feature-item">
-                        <i class="fas fa-circle-check"></i>
-                        <span>Pembaruan fitur secara berkala</span>
-                    </div>
-                </div>
-                <div class="col-md-5">
-                    <div class="feature-item">
-                        <i class="fas fa-circle-check"></i>
-                        <span>Dukungan komunitas & masukan pengguna</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- FAQ Section -->
-    <section class="py-5">
-        <div class="container py-2">
-            <div class="text-center mb-4">
-                <h2 class="fw-bold h3 mb-2">Pertanyaan yang Sering Diajukan</h2>
-                <p class="text-muted">Temukan jawaban atas pertanyaan umum seputar MyTools.</p>
-            </div>
-
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="accordion" id="faqAccordion">
-
-                        <div class="accordion-item">
-                            <h3 class="accordion-header">
-                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
-                                Apakah seluruh alat di MyTools gratis?
-                            </button>
-                            </h3>
-                            <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Ya. Semua alat yang tersedia dapat digunakan secara gratis tanpa perlu instalasi atau langganan.
-                                </div>
+                <div class="row g-3 justify-content-center">
+                    <!-- BMI Calculator Card -->
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="tool-card tool-card-compact h-100 d-flex flex-column text-start">
+                            <div class="tool-icon">
+                                <i class="fas fa-weight-scale"></i>
+                            </div>
+                            <div class="small text-muted mb-1">Kesehatan</div>
+                            <h3 class="card-title">Kalkulator BMI</h3>
+                            <p class="card-text flex-grow-1">Hitung indeks massa tubuh untuk memantau berat badan ideal.</p>
+                            <div>
+                                <a href="pages/tools/weight.html" class="btn btn-modern">
+                                    Buka alat <i class="fas fa-arrow-right fa-xs ms-1"></i>
+                                </a>
                             </div>
                         </div>
+                    </div>
 
-                        <div class="accordion-item">
-                            <h3 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
-                                Apakah data yang saya masukkan disimpan?
-                            </button>
-                            </h3>
-                            <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Sebagian besar alat memproses data langsung di browser Anda. MyTools tidak menyimpan data perhitungan secara otomatis.
-                                </div>
+                    <!-- Math Calculator Card -->
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="tool-card tool-card-compact h-100 d-flex flex-column text-start">
+                            <div class="tool-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <div class="small text-muted mb-1">Perhitungan</div>
+                            <h3 class="card-title">Kalkulator matematika</h3>
+                            <p class="card-text flex-grow-1">Hitung operasi matematika dasar dengan cepat dan mudah.</p>
+                            <div>
+                                <a href="pages/tools/calculator.html" class="btn btn-modern">
+                                    Buka alat <i class="fas fa-arrow-right fa-xs ms-1"></i>
+                                </a>
                             </div>
                         </div>
+                    </div>
 
-                        <div class="accordion-item">
-                            <h3 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
-                                Bisakah MyTools digunakan di ponsel?
-                            </button>
-                            </h3>
-                            <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Bisa. Tampilan MyTools dirancang responsif agar tetap nyaman digunakan di ponsel, tablet, dan komputer.
-                                </div>
+                    <!-- Currency Converter Card -->
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="tool-card tool-card-compact h-100 d-flex flex-column text-start">
+                            <div class="tool-icon">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <div class="small text-muted mb-1">Keuangan</div>
+                            <h3 class="card-title">Konversi mata uang</h3>
+                            <p class="card-text flex-grow-1">Konversi nilai tukar Rupiah ke berbagai mata uang asing.</p>
+                            <div>
+                                <a href="pages/tools/money-conversion.html" class="btn btn-modern">
+                                    Buka alat <i class="fas fa-arrow-right fa-xs ms-1"></i>
+                                </a>
                             </div>
                         </div>
+                    </div>
 
-                        <div class="accordion-item">
-                            <h3 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour" aria-expanded="false" aria-controls="faqFour">
-                                Bagaimana cara mengusulkan alat baru?
-                            </button>
-                            </h3>
-                            <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    Anda dapat mengirimkan ide atau masukan melalui halaman Kontak atau informasi kontak yang tersedia di MyTools.
-                                </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="tool-card tool-card-compact h-100 d-flex flex-column text-start">
+                            <div class="tool-icon">
+                                <i class="fas fa-calendar-days"></i>
+                            </div>
+                            <div class="small text-muted mb-1">Produktivitas</div>
+                            <h3 class="card-title">Kalkulator tanggal &amp; usia</h3>
+                            <p class="card-text flex-grow-1">Hitung selisih hari antar tanggal maupun usia detail.</p>
+                            <div>
+                                <a href="pages/tools/date-calculator.html" class="btn btn-modern">
+                                    Buka alat <i class="fas fa-arrow-right fa-xs ms-1"></i>
+                                </a>
                             </div>
                         </div>
+                    </div>
 
+                </div>
+
+                <div class="text-center mt-4 pt-2">
+                    <a href="pages/tools.html" class="btn btn-outline-modern">
+                        Lihat semua alat <i class="fas fa-arrow-right fa-xs ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mengapa Memilih MyTools Section -->
+        <section class="surface-section py-5">
+            <div class="container py-2">
+                <div class="row justify-content-center text-center mb-4">
+                    <div class="col-lg-7">
+                        <h2 class="fw-bold h3 mb-2">Mengapa memilih MyTools?</h2>
+                        <p class="text-muted mb-0">
+                            Dirancang untuk memudahkan aktivitas harian Anda dengan alat online yang ringan, aman, dan dapat diakses kapan saja.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row g-3 justify-content-center">
+                    <div class="col-md-6 col-lg-5">
+                        <div class="feature-item h-100">
+                            <i class="fas fa-circle-check"></i>
+                            <span>Gratis &amp; tanpa iklan mengganggu</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-5">
+                        <div class="feature-item h-100">
+                            <i class="fas fa-circle-check"></i>
+                            <span>Desain responsif, nyaman di semua perangkat</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-5">
+                        <div class="feature-item h-100">
+                            <i class="fas fa-circle-check"></i>
+                            <span>Pembaruan fitur secara berkala</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-5">
+                        <div class="feature-item h-100">
+                            <i class="fas fa-circle-check"></i>
+                            <span>Dukungan komunitas &amp; masukan pengguna</span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
+        <!-- FAQ Section -->
+        <section class="py-5">
+            <div class="container py-2">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold h3 mb-2">Pertanyaan yang sering diajukan</h2>
+                    <p class="text-muted mb-0">Temukan jawaban atas pertanyaan umum seputar MyTools.</p>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="accordion" id="faqAccordion">
+
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                                        Apakah seluruh alat di MyTools gratis?
+                                    </button>
+                                </h3>
+                                <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Ya. Semua alat yang tersedia dapat digunakan secara gratis tanpa perlu instalasi atau langganan.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                                        Apakah data yang saya masukkan disimpan?
+                                    </button>
+                                </h3>
+                                <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Sebagian besar alat memproses data langsung di browser Anda. MyTools tidak menyimpan data perhitungan secara otomatis.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                                        Bisakah MyTools digunakan di ponsel?
+                                    </button>
+                                </h3>
+                                <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Bisa. Tampilan MyTools dirancang responsif agar tetap nyaman digunakan di ponsel, tablet, dan komputer.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour" aria-expanded="false" aria-controls="faqFour">
+                                        Bagaimana cara mengusulkan alat baru?
+                                    </button>
+                                </h3>
+                                <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Anda dapat mengirimkan ide atau masukan melalui halaman Kontak atau informasi kontak yang tersedia di MyTools.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
     <footer class="footer mt-auto">
         <div class="container">
             <div class="footer-inner">
@@ -266,7 +349,6 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/script.js"></script>
 </body>

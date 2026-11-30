@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalkulator Kalori Harian — MyTools</title>
+    <link rel="icon" type="image/png" href="../../public/my-tools.png" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0&icon-names=arrow_back" />
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../../css/styles.css" />
+    <style>
+        /* Garis pemisah vertikal khusus tampilan desktop */
+        
+        @media (min-width: 992px) {
+            .result-column-divider {
+                border-left: 1px solid rgba(0, 0, 0, 0.08);
+                padding-left: 1.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="nav-back-btn" href="../tools.html" data-tooltip="Kembali" aria-label="Kembali ke daftar alat">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </a>
+            <button class="nav-toggler-btn d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" data-tooltip="Menu">
+                <span class="nav-toggler-line"></span>
+                <span class="nav-toggler-line"></span>
+                <span class="nav-toggler-line"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../index.html">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="../tools.html">Alat</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">Tentang</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../service.html">Layanan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../contact.html">Kontak</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Tool Workspace -->
+    <main class="tool-workspace flex-grow-1">
+        <div class="container">
+            <div class="text-center mb-4">
+                <div class="badge-pill-soft">
+                    <i class="fas fa-fire-flame-curved"></i> Kesehatan &amp; Nutrisi
+                </div>
+                <h1 class="h2 hero-title">Kalkulator Kalori Harian</h1>
+                <p class="text-muted mb-0">Hitung estimasi kebutuhan kalori harian (BMR &amp; TDEE) sesuai profil tubuh dan tingkat aktivitas.</p>
+            </div>
+
+            <!-- Diperlebar ke col-xl-10 agar muat 2 kolom berdampingan -->
+            <div class="row justify-content-center">
+                <div class="col-12 col-xl-10">
+                    <div class="tool-box">
+                        <div class="row g-4 align-items-stretch">
+
+                            <!-- KOLOM KIRI: Form Input -->
+                            <div class="col-lg-6">
+                                <form id="calorieForm" novalidate>
+                                    <!-- Jenis Kelamin -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Jenis Kelamin</label>
+                                        <div class="d-flex gap-2" role="group" aria-label="Pilih jenis kelamin">
+                                            <button type="button" class="btn btn-accent flex-fill active" id="genderMaleBtn" data-gender="male">
+                                                <i class="fas fa-mars me-1"></i> Laki-laki
+                                            </button>
+                                            <button type="button" class="btn btn-soft-secondary flex-fill" id="genderFemaleBtn" data-gender="female">
+                                                <i class="fas fa-venus me-1"></i> Perempuan
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Usia, Berat, Tinggi -->
+                                    <div class="row g-3 mb-3">
+                                        <div class="col-sm-4">
+                                            <label for="calAge" class="form-label">Usia (tahun)</label>
+                                            <input type="number" class="form-control" id="calAge" min="10" max="100" placeholder="22" required>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <label for="calWeight" class="form-label">Berat (kg)</label>
+                                            <input type="number" class="form-control" id="calWeight" min="20" max="300" step="0.1" placeholder="60" required>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <label for="calHeight" class="form-label">Tinggi (cm)</label>
+                                            <input type="number" class="form-control" id="calHeight" min="100" max="250" step="0.1" placeholder="170" required>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tingkat Aktivitas -->
+                                    <div class="mb-4">
+                                        <label for="calActivity" class="form-label">Tingkat Aktivitas Fisik</label>
+                                        <select id="calActivity" class="form-select">
+                                            <option value="1.2">Jarang olahraga (kerja duduk / minim gerak)</option>
+                                            <option value="1.375" selected>Aktivitas ringan (olahraga 1–3 hari/minggu)</option>
+                                            <option value="1.55">Aktivitas sedang (olahraga 3–5 hari/minggu)</option>
+                                            <option value="1.725">Aktivitas berat (olahraga 6–7 hari/minggu)</option>
+                                            <option value="1.9">Sangat aktif (latihan fisik berat / pekerjaan fisik)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="d-flex gap-2">
+                                        <button type="submit" class="btn btn-accent flex-grow-1">
+                                            <i class="fas fa-calculator me-1"></i> Hitung Kalori
+                                        </button>
+                                        <button type="button" id="resetCalBtn" class="btn btn-soft-secondary">
+                                            <i class="fas fa-rotate-left"></i> Reset
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- KOLOM KANAN: Panel Hasil -->
+                            <div class="col-lg-6 result-column-divider d-flex flex-column justify-content-center">
+
+                                <!-- Placeholder sebelum dihitung (opsional, otomatis sembunyi saat hasil muncul) -->
+                                <div id="calEmptyState" class="text-center text-muted py-4">
+                                    <i class="fas fa-chart-pie fa-2x mb-2 opacity-50"></i>
+                                    <p class="small mb-0">Isi data profil tubuh di samping, lalu klik <strong>Hitung Kalori</strong> untuk melihat hasil analisis di sini.</p>
+                                </div>
+
+                                <!-- Hasil Perhitungan -->
+                                <div class="result-panel" id="calResultPanel" style="display: none;">
+                                    <div class="text-center pb-3 mb-3 border-bottom">
+                                        <div class="small text-muted mb-1">Kebutuhan Kalori Harian (TDEE)</div>
+                                        <div class="h3 fw-bold text-success mb-1" id="tdeeValue">-</div>
+                                        <div class="small text-muted">Metabolisme Basal (BMR): <strong id="bmrValue">-</strong></div>
+                                    </div>
+
+                                    <!-- Target Kalori -->
+                                    <div class="row g-2 text-center mb-3">
+                                        <div class="col-4">
+                                            <div class="p-2 rounded-3 bg-white border h-100">
+                                                <div class="small text-muted">Turun Berat</div>
+                                                <div class="fw-bold text-dark" id="cutCalValue">-</div>
+                                                <div class="text-muted" style="font-size: 0.72rem;">-500 kkal</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="p-2 rounded-3 bg-white border border-success h-100">
+                                                <div class="small text-success fw-semibold">Jaga Berat</div>
+                                                <div class="fw-bold text-dark" id="maintainCalValue">-</div>
+                                                <div class="text-muted" style="font-size: 0.72rem;">TDEE</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="p-2 rounded-3 bg-white border h-100">
+                                                <div class="small text-muted">Naik Berat</div>
+                                                <div class="fw-bold text-dark" id="bulkCalValue">-</div>
+                                                <div class="text-muted" style="font-size: 0.72rem;">+300 kkal</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Estimasi Makronutrien -->
+                                    <div class="p-3 rounded-3 bg-white border">
+                                        <div class="small fw-semibold mb-2">Estimasi Makronutrien Harian (Pola Seimbang 50/20/30)</div>
+                                        <div class="d-flex justify-content-between small text-muted mb-1">
+                                            <span>Karbohidrat (50%)</span>
+                                            <strong class="text-dark" id="macroCarb">-</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between small text-muted mb-1">
+                                            <span>Protein (20%)</span>
+                                            <strong class="text-dark" id="macroProtein">-</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between small text-muted">
+                                            <span>Lemak (30%)</span>
+                                            <strong class="text-dark" id="macroFat">-</strong>
+                                        </div>
+                                    </div>
+
+                                    <p class="text-muted mt-3 mb-0" style="font-size: 0.78rem;">
+                                        *Perhitungan menggunakan rumus Mifflin-St Jeor sebagai estimasi umum, bukan pengganti saran medis atau ahli gizi.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto">
+        <div class="container">
+            <div class="footer-inner">
+                <p class="mb-0">&copy; 2025 MyTools. Dibuat oleh Heru Cahyono.</p>
+                <ul class="footer-nav">
+                    <li><a href="../../index.html">Beranda</a></li>
+                    <li><a href="../tools.html">Alat</a></li>
+                    <li><a href="../about.html">Tentang</a></li>
+                    <li><a href="../service.html">Layanan</a></li>
+                    <li><a href="../contact.html">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/script.js"></script>
+    <script src="../../js/calorie-calculator.js"></script>
+    <script>
+        // Sinkronisasi otomatis untuk menyembunyikan placeholder saat hasil muncul
+        const resultPanel = document.getElementById('calResultPanel');
+        const emptyState = document.getElementById('calEmptyState');
+        if (resultPanel && emptyState) {
+            const observer = new MutationObserver(() => {
+                emptyState.style.display = resultPanel.style.display === 'none' ? 'block' : 'none';
+            });
+            observer.observe(resultPanel, {
+                attributes: true,
+                attributeFilter: ['style']
+            });
+        }
+    </script>
+</body>
+
+</html>

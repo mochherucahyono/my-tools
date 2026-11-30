@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kalkulator Tanggal & Usia — MyTools</title>
-    <link rel="icon" type="image/png" href="../../public/my-tools.png" />>
+    <link rel="icon" type="image/png" href="../../public/my-tools.png" />
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +17,15 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="../../css/styles.css" />
+    <style>
+        /* Garis pemisah vertikal khusus tampilan desktop */
+        @media (min-width: 992px) {
+            .result-column-divider {
+                border-left: 1px solid rgba(0, 0, 0, 0.08);
+                padding-left: 1.75rem;
+            }
+        }
+    </style>
 </head>
 
 <body class="d-flex flex-column min-vh-100">
@@ -64,68 +73,89 @@
                 <p class="text-muted mb-0">Hitung selisih hari antar tanggal maupun usia detail dalam tahun, bulan, dan hari.</p>
             </div>
 
+            <!-- Diperlebar ke col-xl-10 agar muat 2 kolom berdampingan -->
             <div class="row justify-content-center">
-                <div class="col-md-8 col-lg-6">
+                <div class="col-12 col-xl-10">
                     <div class="tool-box">
-                        <!-- Mode Tab -->
-                        <div class="btn-group w-100 mb-4" role="group" aria-label="Mode kalkulator tanggal">
-                            <button type="button" class="btn btn-accent active" id="modeDiffBtn">Selisih Tanggal</button>
-                            <button type="button" class="btn btn-soft-secondary" id="modeAgeBtn">Hitung Usia</button>
+                        <div class="row g-4 align-items-stretch">
+
+                            <!-- KOLOM KIRI: Mode Tab & Form -->
+                            <div class="col-lg-6">
+                                <!-- Mode Tab -->
+                                <div class="btn-group w-100 mb-4" role="group" aria-label="Mode kalkulator tanggal">
+                                    <button type="button" class="btn btn-accent active" id="modeDiffBtn">Selisih Tanggal</button>
+                                    <button type="button" class="btn btn-soft-secondary" id="modeAgeBtn">Hitung Usia</button>
+                                </div>
+
+                                <!-- Mode 1: Selisih Tanggal -->
+                                <form id="dateDiffForm">
+                                    <div class="mb-3">
+                                        <label for="startDate" class="form-label">Tanggal Awal</label>
+                                        <input type="date" id="startDate" class="form-control" required>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="endDate" class="form-label">Tanggal Akhir / Target</label>
+                                        <input type="date" id="endDate" class="form-control" required>
+                                    </div>
+
+                                    <div class="d-flex gap-2">
+                                        <button type="button" id="calcDiffBtn" class="btn btn-accent flex-grow-1">
+                                            <i class="fas fa-calculator me-1"></i> Hitung Selisih
+                                        </button>
+                                        <button type="button" id="resetDiffBtn" class="btn btn-soft-secondary">
+                                            <i class="fas fa-rotate-left"></i> Reset
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <!-- Mode 2: Hitung Usia -->
+                                <form id="ageCalcForm" style="display: none;">
+                                    <div class="mb-3">
+                                        <label for="birthDate" class="form-label">Tanggal Lahir</label>
+                                        <input type="date" id="birthDate" class="form-control" required>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="referenceDate" class="form-label">Hitung Hingga Tanggal</label>
+                                        <input type="date" id="referenceDate" class="form-control" required>
+                                    </div>
+
+                                    <div class="d-flex gap-2">
+                                        <button type="button" id="calcAgeBtn" class="btn btn-accent flex-grow-1">
+                                            <i class="fas fa-cake-candles me-1"></i> Hitung Usia
+                                        </button>
+                                        <button type="button" id="resetAgeBtn" class="btn btn-soft-secondary">
+                                            <i class="fas fa-rotate-left"></i> Reset
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- KOLOM KANAN: Panel Hasil -->
+                            <div class="col-lg-6 result-column-divider d-flex flex-column justify-content-center">
+
+                                <!-- Placeholder sebelum hasil muncul -->
+                                <div id="dateEmptyState" class="text-center text-muted py-4">
+                                    <i class="fas fa-calendar-check fa-2x mb-2 opacity-50"></i>
+                                    <p class="small mb-0">Pilih tanggal pada form di samping, lalu klik tombol hitung untuk melihat hasilnya di sini.</p>
+                                </div>
+
+                                <!-- Hasil Mode 1: Selisih Tanggal -->
+                                <div class="result-panel" id="diffResultPanel" style="display: none;">
+                                    <div class="small text-muted mb-1">Selisih Waktu</div>
+                                    <div class="h5 fw-bold mb-1" id="diffDaysOutput" style="color: var(--accent-hover);">0 Hari</div>
+                                    <div class="small text-muted" id="diffDetailOutput"></div>
+                                </div>
+
+                                <!-- Hasil Mode 2: Hitung Usia -->
+                                <div class="result-panel" id="ageResultPanel" style="display: none;">
+                                    <div class="small text-muted mb-1">Usia Saat Ini</div>
+                                    <div class="h5 fw-bold mb-1" id="ageMainOutput" style="color: var(--accent-hover);">-</div>
+                                    <div class="small text-muted" id="ageNextBirthdayOutput"></div>
+                                </div>
+
+                            </div>
+
                         </div>
-
-                        <!-- Mode 1: Selisih Tanggal -->
-                        <form id="dateDiffForm">
-                            <div class="mb-3">
-                                <label for="startDate" class="form-label">Tanggal Awal</label>
-                                <input type="date" id="startDate" class="form-control" required>
-                            </div>
-                            <div class="mb-4">
-                                <label for="endDate" class="form-label">Tanggal Akhir / Target</label>
-                                <input type="date" id="endDate" class="form-control" required>
-                            </div>
-
-                            <div class="d-flex gap-2 mb-4">
-                                <button type="button" id="calcDiffBtn" class="btn btn-accent flex-grow-1">
-                                    <i class="fas fa-calculator me-1"></i> Hitung Selisih
-                                </button>
-                                <button type="button" id="resetDiffBtn" class="btn btn-soft-secondary">
-                                    <i class="fas fa-rotate-left"></i> Reset
-                                </button>
-                            </div>
-
-                            <div class="result-panel" id="diffResultPanel" style="display: none;">
-                                <div class="small text-muted mb-1">Selisih Waktu</div>
-                                <div class="h5 fw-bold mb-1" id="diffDaysOutput" style="color: var(--accent-hover);">0 Hari</div>
-                                <div class="small text-muted" id="diffDetailOutput"></div>
-                            </div>
-                        </form>
-
-                        <!-- Mode 2: Hitung Usia -->
-                        <form id="ageCalcForm" style="display: none;">
-                            <div class="mb-3">
-                                <label for="birthDate" class="form-label">Tanggal Lahir</label>
-                                <input type="date" id="birthDate" class="form-control" required>
-                            </div>
-                            <div class="mb-4">
-                                <label for="referenceDate" class="form-label">Hitung Hingga Tanggal</label>
-                                <input type="date" id="referenceDate" class="form-control" required>
-                            </div>
-
-                            <div class="d-flex gap-2 mb-4">
-                                <button type="button" id="calcAgeBtn" class="btn btn-accent flex-grow-1">
-                                    <i class="fas fa-cake-candles me-1"></i> Hitung Usia
-                                </button>
-                                <button type="button" id="resetAgeBtn" class="btn btn-soft-secondary">
-                                    <i class="fas fa-rotate-left"></i> Reset
-                                </button>
-                            </div>
-
-                            <div class="result-panel" id="ageResultPanel" style="display: none;">
-                                <div class="small text-muted mb-1">Usia Saat Ini</div>
-                                <div class="h5 fw-bold mb-1" id="ageMainOutput" style="color: var(--accent-hover);">-</div>
-                                <div class="small text-muted" id="ageNextBirthdayOutput"></div>
-                            </div>
-                        </form>
                     </div>
                 </div>
             </div>
@@ -152,6 +182,29 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../../js/script.js"></script>
     <script src="../../js/date-calculator.js"></script>
+    <script>
+        // Sinkronisasi otomatis placeholder dengan panel hasil aktif (Selisih Tanggal / Hitung Usia)
+        const diffPanel = document.getElementById('diffResultPanel');
+        const agePanel = document.getElementById('ageResultPanel');
+        const emptyState = document.getElementById('dateEmptyState');
+
+        function syncDateEmptyState() {
+            if (!diffPanel || !agePanel || !emptyState) return;
+            const isDiffVisible = diffPanel.style.display !== 'none';
+            const isAgeVisible = agePanel.style.display !== 'none';
+            emptyState.style.display = (isDiffVisible || isAgeVisible) ? 'none' : 'block';
+        }
+
+        if (diffPanel && agePanel && emptyState) {
+            const observer = new MutationObserver(syncDateEmptyState);
+            observer.observe(diffPanel, { attributes: true, attributeFilter: ['style'] });
+            observer.observe(agePanel, { attributes: true, attributeFilter: ['style'] });
+
+            // Pastikan saat ganti tab mode, status placeholder ikut tersinkron
+            document.getElementById('modeDiffBtn')?.addEventListener('click', () => setTimeout(syncDateEmptyState, 0));
+            document.getElementById('modeAgeBtn')?.addEventListener('click', () => setTimeout(syncDateEmptyState, 0));
+        }
+    </script>
 </body>
 
 </html>
